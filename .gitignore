@@ -1,0 +1,12 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+
+# Bản sao lưu tự động trước mỗi lần đẩy file lên host
+.backups/
+
+# Phụ thuộc & rác hệ thống
+node_modules/
+.DS_Store
+*.log

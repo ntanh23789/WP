@@ -1,0 +1,17 @@
+{
+  "name": "datpro-theme-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace phát triển child theme Bác Tôm (Flatsome) cho datpro.vn",
+  "scripts": {
+    "probe": "node tools/sync.mjs probe",
+    "pull": "node tools/sync.mjs pull",
+    "push": "node tools/sync.mjs push",
+    "watch": "node tools/sync.mjs watch"
+  },
+  "dependencies": {
+    "basic-ftp": "^5.0.5",
+    "chokidar": "^4.0.3"
+  }
+}
