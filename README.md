@@ -38,14 +38,27 @@ Bắt buộc làm bước này trước khi sửa bất cứ thứ gì, để kh
 git add -A && git commit -m "Bản theme bac-tom gốc từ hosting"
 ```
 
-## Dùng hằng ngày
+## Dùng hằng ngày — deploy qua Git (chính)
+
+Từ khi cPanel Git Version Control được thiết lập, luồng đẩy code chính là qua Git, không phải FTP:
+
+1. Sửa file trong `themes/bac-tom/`.
+2. `git add -A && git commit -m "..." && git push origin main`.
+3. Vào cPanel → **Git™ Version Control → Manage** (repo `repositories/wp-workspace`) →
+   tab **Pull or Deploy** → bấm **Update from Remote** → bấm **Deploy HEAD Commit**.
+
+Bước 3 phải bấm tay — gói hosting này không có "Manage API Tokens" nên không tự động hoá được,
+và cố tình không dùng mật khẩu cPanel chính để làm việc đó (rủi ro vượt quá mức cần thiết).
+`.cpanel.yml` ở gốc repo là nơi khai báo tác vụ deploy (copy `themes/bac-tom/` → `wp-content/themes/bac-tom`).
+
+## FTP — kênh dự phòng
 
 | Lệnh | Tác dụng |
 |---|---|
-| `npm run watch` | **Chế độ chính** — cứ lưu file là tự động đẩy lên host |
-| `npm run push` | Đẩy thủ công các file đã đổi |
+| `npm run pull` | Kéo lại từ host (khi có người sửa trực tiếp trên wp-admin, hoặc lần đầu thiết lập) |
+| `npm run push` | Đẩy thủ công qua FTP — chỉ dùng khi cPanel Git gặp sự cố |
 | `npm run push -- --dry` | Xem trước sẽ đẩy file nào, không ghi gì lên host |
-| `npm run pull` | Kéo lại từ host (khi có người sửa trực tiếp trên wp-admin) |
+| `npm run watch` | Tự động đẩy qua FTP khi lưu file — không phải luồng chính nữa |
 
 ## Cơ chế an toàn
 

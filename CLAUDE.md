@@ -8,11 +8,22 @@ Workspace phát triển child theme cho một site WordPress **đang bán hàng 
 - Theme cha: **Flatsome** (không bao giờ sửa trực tiếp — sẽ mất khi cập nhật)
 - Theme con đang kích hoạt: **`bac-tom`** → toàn bộ tuỳ biến nằm ở đây
 - Transport: **FTP cổng 21** (SSH cổng 22/2222 đóng). REST API bật, có Application Passwords.
+- Deploy chính: **GitHub → cPanel Git Version Control** (`.cpanel.yml` tự copy `themes/bac-tom/`
+  vào `wp-content/themes/bac-tom` khi deploy). Repo: `github.com/ntanh23789/WP`.
+  cPanel không có "Manage API Tokens" trên gói hosting này → không tự động hoá được bước deploy,
+  bắt buộc thao tác tay 2 bước trong cPanel (xem bên dưới). Không dùng mật khẩu cPanel chính để
+  tự động việc này — vượt quá phạm vi cần thiết.
 
 ## Cách làm việc
 1. Sửa file trong `themes/bac-tom/`.
-2. Đẩy lên bằng `npm run push` (hoặc để `npm run watch` chạy nền thì tự đẩy khi lưu).
-3. Commit git sau mỗi thay đổi có ý nghĩa, message tiếng Việt, mô tả thay đổi theo góc nhìn người dùng site.
+2. `git add` + `git commit` (message tiếng Việt, mô tả theo góc nhìn người dùng site) + `git push origin main`.
+3. Báo chủ site vào cPanel → **Git™ Version Control → Manage** (repo tại `repositories/wp-workspace`)
+   → tab **Pull or Deploy** → bấm **Update from Remote** rồi **Deploy HEAD Commit**.
+   Đây là bước bắt buộc phải làm tay — không tự động được (xem lý do ở mục Site).
+
+FTP (`npm run pull` / `npm run push` / `tools/sync.mjs`) vẫn giữ lại làm kênh dự phòng:
+- `npm run pull`: kéo lại từ host khi chủ site sửa trực tiếp qua wp-admin, tránh ghi đè mất.
+- Không dùng FTP để push nữa (luồng chính giờ là Git) trừ khi cPanel Git gặp sự cố.
 
 Trước khi sửa lần đầu trong phiên: chạy `npm run pull` để chắc chắn bản local khớp với host
 (chủ site có thể đã sửa gì đó qua wp-admin).
