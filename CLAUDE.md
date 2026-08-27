@@ -17,9 +17,15 @@ Workspace phát triển child theme cho một site WordPress **đang bán hàng 
 ## Cách làm việc
 1. Sửa file trong `themes/bac-tom/`.
 2. `git add` + `git commit` (message tiếng Việt, mô tả theo góc nhìn người dùng site) + `git push origin main`.
-3. Báo chủ site vào cPanel → **Git™ Version Control → Manage** (repo tại `repositories/wp-workspace`)
+3. Báo chủ site vào cPanel → **Git™ Version Control → Manage** (repo tại `repositories/WP`)
    → tab **Pull or Deploy** → bấm **Update from Remote** rồi **Deploy HEAD Commit**.
-   Đây là bước bắt buộc phải làm tay — không tự động được (xem lý do ở mục Site).
+   (Có Cron Job tự làm việc này định kỳ — xem bên dưới — nên bước tay này chỉ cần khi muốn
+   deploy ngay lập tức, không đợi tới chu kỳ cron.)
+
+Cron Job tự động (đã thiết lập trong cPanel, không cần bấm tay):
+```
+cd $HOME/repositories/WP && git pull origin main && cp -R themes/bac-tom/. $HOME/public_html/wp-content/themes/bac-tom/
+```
 
 FTP (`npm run pull` / `npm run push` / `tools/sync.mjs`) vẫn giữ lại làm kênh dự phòng:
 - `npm run pull`: kéo lại từ host khi chủ site sửa trực tiếp qua wp-admin, tránh ghi đè mất.

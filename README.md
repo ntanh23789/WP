@@ -44,12 +44,20 @@ Từ khi cPanel Git Version Control được thiết lập, luồng đẩy code 
 
 1. Sửa file trong `themes/bac-tom/`.
 2. `git add -A && git commit -m "..." && git push origin main`.
-3. Vào cPanel → **Git™ Version Control → Manage** (repo `repositories/wp-workspace`) →
+3. Site tự cập nhật trong vòng chu kỳ Cron Job (xem bên dưới) — không cần bấm gì.
+   Muốn deploy ngay lập tức: cPanel → **Git™ Version Control → Manage** (repo `repositories/WP`) →
    tab **Pull or Deploy** → bấm **Update from Remote** → bấm **Deploy HEAD Commit**.
 
-Bước 3 phải bấm tay — gói hosting này không có "Manage API Tokens" nên không tự động hoá được,
-và cố tình không dùng mật khẩu cPanel chính để làm việc đó (rủi ro vượt quá mức cần thiết).
-`.cpanel.yml` ở gốc repo là nơi khai báo tác vụ deploy (copy `themes/bac-tom/` → `wp-content/themes/bac-tom`).
+`.cpanel.yml` ở gốc repo khai báo tác vụ deploy (copy `themes/bac-tom/` → `wp-content/themes/bac-tom`).
+Gói hosting này không có "Manage API Tokens" nên không gọi API cPanel trực tiếp được, và cố tình
+không dùng mật khẩu cPanel chính để làm việc đó (rủi ro vượt quá mức cần thiết) — thay vào đó dùng
+**Cron Job** có sẵn trong cPanel để tự động hoá mà không cần chia sẻ thêm quyền gì:
+
+```
+cd $HOME/repositories/WP && git pull origin main && cp -R themes/bac-tom/. $HOME/public_html/wp-content/themes/bac-tom/
+```
+
+Đặt lịch "Once per 15 minutes" (hoặc tuỳ chỉnh) trong cPanel → **Cron Jobs**.
 
 ## FTP — kênh dự phòng
 
