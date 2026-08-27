@@ -6,6 +6,9 @@
 # Bản sao lưu tự động trước mỗi lần đẩy file lên host
 .backups/
 
+# Cache nội bộ của tool đồng bộ (hash file để biết cái gì đã đổi)
+.sync-state.json
+
 # Phụ thuộc & rác hệ thống
 node_modules/
 .DS_Store
