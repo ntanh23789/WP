@@ -8,6 +8,35 @@ Version: 3.0
 
 /*************** ADD CUSTOM CSS HERE.   ***************/
 
+/* Thử nghiệm bảng màu B2B chuyên nghiệp — đổi giá trị bên dưới nếu chưa ưng */
+:root {
+  --dp-navy: #0b2e4f;
+  --dp-navy-dark: #071f38;
+  --dp-accent: #d98c2b;
+}
+
+.header-bg-color,
+.header-nav-main {
+  background-color: var(--dp-navy) !important;
+}
+
+.button,
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce #respond input#submit,
+.woocommerce-page a.button,
+a.button.alt {
+  background-color: var(--dp-navy) !important;
+  border-color: var(--dp-navy) !important;
+}
+
+.button:hover,
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce #respond input#submit:hover {
+  background-color: var(--dp-navy-dark) !important;
+  border-color: var(--dp-navy-dark) !important;
+}
 
 @media only screen and (max-width: 48em) {
 /*************** ADD MOBILE ONLY CSS HERE  ***************/
